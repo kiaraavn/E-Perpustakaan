@@ -12,7 +12,8 @@ class AnggotaController extends Controller
      */
     public function index()
     {
-        //
+        $anggota = Anggota::all();
+        return view('anggota.index', compact('anggota'));
     }
 
     /**
@@ -20,7 +21,7 @@ class AnggotaController extends Controller
      */
     public function create()
     {
-        //
+        return view('anggota.create');
     }
 
     /**

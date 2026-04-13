@@ -4,45 +4,25 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 
-Route::get('/', function () {
-    return view('welcome');
+
+Auth::routes([
+    'register' => false, // Disable registration routes
+    'reset' => false,    // Disable password reset routes
+    'verify' => false,   // Disable email verification routes
+    'confirm' => false, // Disable password confirmation routes
+]);
+
+Route::group(['middleware' => 'auth'], function () {
+    // Protected routes that require authentication
+    Route::get('/', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+    Route::get('/profile', [App\Http\Controllers\HomeController::class, 'profile'])->name('profile.index');
+    Route::post('/profile', [App\Http\Controllers\HomeController::class, 'profile_update'])->name('profile.update');
+    Route::get('/ubah-password', [App\Http\Controllers\HomeController::class, 'password'])->name('password.index');
+    Route::post('/ubah-password', [App\Http\Controllers\HomeController::class, 'password_update'])->name('password.update');
+
+    Route::resource('/admin', App\Http\Controllers\AdminController::class);
+
+    Route::resource('/anggota', App\Http\Controllers\AnggotaController::class);
+
+    // Add more protected routes here
 });
-    Route::get('/home', function () {
-        return view('home');
-    });
-    
-    Route::get('/buku', function () {
-        return view('buku');
-    });
-
-    Route::get('/kategori', function () {
-        return view('kategori');
-    });
-
-    Route::get('/anggota', function () {
-        return view('anggota');
-    });
-
-    Route::get('/peminjaman', function () {
-        return view('peminjaman');
-    });
-
-
-    // ANGGOTA
-    Route::get('/dashboard-anggota', function () {
-        return view('dashboard-anggota');
-    });
-
-    Route::get('/daftar-buku', function () {
-        return view('daftar-buku');
-    });
-
-    Route::get('/riwayat-peminjaman', function () {
-        return view('riwayat-peminjaman');
-    });
-
-    
-
-Auth::routes();
-
-Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');

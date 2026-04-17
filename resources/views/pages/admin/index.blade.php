@@ -28,14 +28,21 @@
                                 <td>{{ $item->name }}</td>
                                 <td>{{ $item->email }}</td>
                                 <td>
-                                    @if($item->id == 1)
+                                    {{-- @if($item->id == 1)
                                         <span class="text-muted">Tidak dapat diubah</span>
-                                    @else
+                                    @else --}}
                                 
                                         <a href="{{ route('admin.edit', $item->id) }}" class="btn text-primary btn-link py-0 px-2 text-decoration-none"><span class="fas fa-edit"></span> Edit</a>
                                         <a href="{{ route('admin.show', $item->id) }}" class="btn text-info btn-link py-0 px-2 text-decoration-none "><span class="fas fa-eye"></span> Detail</a>
-                                        <a href="#" class="btn text-danger btn-link py-0 px-2 text-decoration-none" onclick="actionToDelete('{{ route('admin.destroy', $item->id) }}')"><span class="fas fa-trash"></span> Hapus</a>
-                                    @endif
+                                        <form action="{{ route('admin.destroy', $item->id) }}" method="POST" style="display:inline;">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" onclick="return confirm('Yakin mau hapus?')" style="color:red; border:none; background:none;">
+                                                Hapus
+                                            </button>
+                                        </form>
+
+                                    {{-- @endif --}}
                                 </td>
                             </tr>
                         @endforeach
@@ -50,7 +57,7 @@
     </form>
 @endsection
 
-@push('scripts')
+{{-- @push('scripts')
     <script src="{{ asset('/js/plugin/datatables/datatables.min.js') }}"></script>
     <script src="{{ asset('/js/plugin/sweetalert/sweetalert.min.js') }}"></script>
     <script type="text/javascript">
@@ -86,4 +93,4 @@
             </script>
 
         @endif
-@endpush
+@endpush --}}

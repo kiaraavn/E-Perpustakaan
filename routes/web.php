@@ -5,12 +5,7 @@ use Illuminate\Support\Facades\Route;
 
 
 
-Auth::routes([
-    'register' => false, // Disable registration routes
-    'reset' => false,    // Disable password reset routes
-    'verify' => false,   // Disable email verification routes
-    'confirm' => false, // Disable password confirmation routes
-]);
+Auth::routes();
 
 Route::group(['middleware' => 'auth'], function () {
     // Protected routes that require authentication

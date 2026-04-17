@@ -13,7 +13,7 @@ class AdminController extends Controller
     public function index()
     {
         $users = User::all();
-        return view('admin.index', compact('users'));
+        return view('pages.admin.index', compact('users'));
     }
 
     /**
@@ -57,7 +57,8 @@ class AdminController extends Controller
      */
     public function show(string $id)
     {
-        //
+        $user = User::findOrFail($id);
+        return view('pages.admin.show', compact('user'));
     }
 
     /**
@@ -65,7 +66,9 @@ class AdminController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        $user = User::findOrFail($id);
+        return view('pages.admin.edit', compact('user'));
+
     }
 
     /**
@@ -73,7 +76,34 @@ class AdminController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $user = User::findOrFail($id);
+
+    $request->validate([
+        'name' => 'required|string|max:255',
+        'email' => 'required|string|email|unique:users,email,' . $user->id,
+        'password' => 'nullable|string|min:6|confirmed|regex:/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).+$/',
+    ], [
+        'name.required' => 'Nama wajib diisi.',
+        'email.required' => 'Email wajib diisi.',
+        'email.email' => 'Format email tidak valid.',
+        'email.unique' => 'Email sudah terdaftar.',
+        'password.min' => 'Password minimal 6 karakter.',
+        'password.confirmed' => 'Konfirmasi password tidak cocok.',
+        'password.regex' => 'Password harus mengandung huruf besar, huruf kecil, dan angka.',
+    ]);
+
+    // ambil data basic
+    $data = $request->only('name', 'email');
+
+    // kalau password diisi baru update
+    if ($request->filled('password')) {
+        $data['password'] = bcrypt($request->password);
+    }
+
+    $user->update($data);
+
+    return redirect()->route('admin.index')
+        ->with('success', 'Admin berhasil diperbarui.');
     }
 
     /**
@@ -81,6 +111,10 @@ class AdminController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $user = User::findOrFail($id);
+        $user->delete();
+
+        return redirect()->route('admin.index')
+            ->with('success', 'Admin berhasil dihapus.');
     }
 }

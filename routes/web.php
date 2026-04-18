@@ -18,6 +18,8 @@ Route::group(['middleware' => 'auth'], function () {
     Route::resource('/admin', App\Http\Controllers\AdminController::class);
 
     Route::resource('/anggota', App\Http\Controllers\AnggotaController::class);
+    Route::resource('/buku', App\Http\Controllers\BukuController::class);
+    Route::resource('/kategori', App\Http\Controllers\KategoriController::class);
 
     // Add more protected routes here
 });

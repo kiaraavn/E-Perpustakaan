@@ -12,7 +12,8 @@ class KategoriController extends Controller
      */
     public function index()
     {
-        //
+        $kategori = Kategori::all();
+        return view('pages.kategori.index', compact('kategori'));
     }
 
     /**
@@ -20,7 +21,8 @@ class KategoriController extends Controller
      */
     public function create()
     {
-        //
+
+        return view('pages.kategori.create');
     }
 
     /**
@@ -28,7 +30,15 @@ class KategoriController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $request->validate([
+            'nama_kategori' => 'required|string|max:255'
+        ],[
+            'nama_kategori.required' => 'Nama kategori wajib diisi.',
+        ]);
+
+        Kategori::create($request->all());
+
+        return redirect()->route('kategori.index')->with('success', 'Kategori berhasil ditambahkan.');
     }
 
     /**
@@ -44,7 +54,7 @@ class KategoriController extends Controller
      */
     public function edit(Kategori $kategori)
     {
-        //
+        return view('pages.kategori.edit', compact('kategori'));
     }
 
     /**
@@ -52,7 +62,15 @@ class KategoriController extends Controller
      */
     public function update(Request $request, Kategori $kategori)
     {
-        //
+        $request->validate([
+            'name' => 'required|string|max:255'
+        ],[
+            'name.required' => 'Nama kategori wajib diisi.',
+        ]);
+
+        $kategori->update($request->all());
+
+        return redirect()->route('kategori.index')->with('success', 'Kategori berhasil diperbarui.');
     }
 
     /**
